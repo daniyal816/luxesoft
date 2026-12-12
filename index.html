@@ -134,9 +134,21 @@ section{padding:36px 0 6px}
 .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:4px}
 .price b{font-size:18px;color:var(--ink)}
 .price s{color:var(--muted);font-size:14px}
-.order{margin-top:auto;padding-top:10px}
-.order button{width:100%;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:13px;font-weight:600;font-size:15px;min-height:48px}
-.order button:hover{background:var(--gold)}
+.order{margin-top:auto;padding-top:10px;display:flex;gap:8px}
+.order .order-main{flex:1;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:13px 6px;font-weight:600;font-size:14.5px;min-height:48px;white-space:nowrap}
+.order .order-main:hover{background:var(--gold)}
+.order .wa-mini{flex:none;width:48px;min-height:48px;border:0;border-radius:12px;background:#25d366;display:grid;place-items:center}
+.order .wa-mini svg{width:23px;height:23px;fill:#fff}
+.cart-btn{position:relative}
+.cart-count{position:absolute;top:-5px;right:-5px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:var(--sale);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;border:2px solid #fff}
+.cart-count[hidden]{display:none}
+@media(max-width:460px){
+  .head{gap:8px}
+  .mono{width:34px;height:34px;font-size:17px}
+  .logo{gap:7px}.logo .name{font-size:22px}
+  .icon-btn{width:40px;height:40px}
+  .wa-head{padding:9px 11px;font-size:13px;gap:6px}
+}
 .empty{grid-column:1/-1;text-align:center;padding:44px 16px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:18px}
 .empty b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--navy);margin-bottom:6px}
 .more-row{text-align:center;margin:22px 0 6px}
@@ -288,6 +300,65 @@ body.modal-open .wa-float{opacity:0;pointer-events:none;transform:scale(.7)}
 .lightbox.open{display:flex}
 .lightbox img{max-width:100%;max-height:88dvh;border-radius:14px;object-fit:contain}
 .lb-x{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:20px}
+/* buy buttons in detail */
+.buy-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.buy-web{background:var(--navy);color:#fff;border:0;border-radius:14px;padding:16px 10px;font-weight:700;font-size:16px;min-height:56px}
+.buy-web:hover{background:var(--gold)}
+.buy-wa{background:var(--green);color:#fff;border:0;border-radius:14px;padding:16px 10px;font-weight:700;font-size:16px;min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px}
+.buy-wa svg{width:20px;height:20px;fill:#fff;flex:none}
+.add-cart{width:100%;margin-top:10px;background:#fff;color:var(--navy);border:1.5px solid var(--navy);border-radius:14px;padding:14px;font-weight:700;font-size:15.5px;min-height:52px}
+.add-cart:hover{border-color:var(--gold);color:var(--gold)}
+.sticky-buy{display:none}
+@media(max-width:760px){
+  .buy-row{grid-template-columns:1fr}
+  .sticky-buy{display:flex;gap:9px;position:fixed;left:0;right:0;bottom:0;z-index:66;background:rgba(255,253,248,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sticky-buy button{flex:1;border:0;border-radius:13px;padding:15px 8px;font-weight:700;font-size:15.5px;min-height:54px;color:#fff}
+  .sticky-buy .sb-web{background:var(--navy)}
+  .sticky-buy .sb-wa{background:var(--green);display:flex;align-items:center;justify-content:center;gap:7px}
+  .sticky-buy .sb-wa svg{width:19px;height:19px;fill:#fff}
+  .related{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+/* cart / checkout / confirmation overlay */
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(8,16,34,.55);display:none;padding:14px;align-items:center;justify-content:center}
+.overlay.open{display:flex}
+.overlay.drawer-mode{padding:0;justify-content:flex-end;align-items:stretch}
+.panel{background:var(--paper);border-radius:20px;width:min(560px,100%);max-height:calc(100dvh - 28px);overflow:auto;padding:22px;box-shadow:var(--shadow)}
+.overlay.drawer-mode .panel{width:min(440px,100%);max-height:none;height:100dvh;border-radius:20px 0 0 20px;display:flex;flex-direction:column}
+.panel-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.panel-head h3{margin:0;font-size:29px;color:var(--navy);flex:1}
+.panel .sub{margin:0;color:var(--muted);font-size:14px}
+.x-btn{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--navy);font-size:17px}
+.cart-items{display:grid;gap:12px;margin:16px 0}
+.cart-item{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+.cart-item img{width:66px;height:82px;object-fit:cover;object-position:top center;border-radius:10px;flex:none}
+.cart-item .ci-bd{flex:1;min-width:0}
+.cart-item h4{margin:0 0 2px;font-size:15.5px;line-height:1.25;color:var(--navy);font-family:"Jost",sans-serif;font-weight:600}
+.cart-item .ci-meta{color:var(--muted);font-size:13px}
+.cart-item .ci-price{font-weight:700;margin-top:3px;font-size:15px}
+.ci-row{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.qty-sm{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
+.qty-sm button{width:38px;height:38px;border:0;background:transparent;font-size:18px;color:var(--navy)}
+.qty-sm b{min-width:26px;text-align:center}
+.ci-remove{background:none;border:0;color:var(--sale);font-weight:600;font-size:13.5px;padding:8px 4px;min-height:38px}
+.cart-foot{margin-top:auto}
+.checkout-btn{width:100%;margin-top:16px;background:var(--navy);color:#fff;border:0;border-radius:14px;padding:16px;font-weight:700;font-size:16.5px;min-height:56px}
+.checkout-btn:hover{background:var(--gold)}
+.wa-alt-btn{width:100%;margin-top:10px;background:var(--green);color:#fff;border:0;border-radius:14px;padding:14px;font-weight:700;font-size:15.5px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:9px}
+.wa-alt-btn svg{width:20px;height:20px;fill:#fff}
+.ghost-btn{width:100%;margin-top:10px;background:#fff;color:var(--navy);border:1.5px solid var(--line);border-radius:14px;padding:13px;font-weight:600;font-size:15px;min-height:50px}
+.empty-cart{text-align:center;padding:36px 10px;color:var(--muted)}
+.empty-cart b{display:block;font-family:"Cormorant Garamond",serif;font-size:27px;color:var(--navy);margin-bottom:6px}
+.sum-item{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:14.5px}
+.sum-item span:first-child{color:#4a5064}
+.pay-opts{display:grid;gap:10px;margin-top:10px}
+.pay-opt{display:flex;gap:11px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;font-size:15px}
+.pay-opt:has(input:checked){border-color:var(--gold);background:#fdf8ec}
+.pay-opt input{width:20px;height:20px;margin-top:2px;accent-color:var(--navy);flex:none}
+.pay-opt b{color:var(--navy);display:block}
+.pay-opt small{color:var(--muted)}
+.order-no{display:inline-block;background:#f6efe0;border:1px dashed var(--gold);color:var(--navy);font-weight:700;border-radius:999px;padding:7px 18px;font-size:16px;letter-spacing:.04em;margin:4px 0 12px}
+.toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);z-index:90;background:var(--navy);color:#fff;border-radius:999px;padding:13px 22px;font-weight:600;font-size:14.5px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -315,6 +386,10 @@ body.modal-open .wa-float{opacity:0;pointer-events:none;transform:scale(.7)}
       <a href="#shop" data-nav="sale" class="sale">Sale</a>
     </nav>
     <span class="sp"></span>
+    <button class="icon-btn cart-btn" id="cartBtn" aria-label="Open cart">
+      <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+      <span class="cart-count" id="cartCount" hidden>0</span>
+    </button>
     <button class="icon-btn" id="headSearch" aria-label="Search products">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     </button>
@@ -465,6 +540,8 @@ body.modal-open .wa-float{opacity:0;pointer-events:none;transform:scale(.7)}
 </a>
 
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle"></div>
+<div class="overlay" id="shopOverlay" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status"></div>
 <div class="lightbox" id="lightbox"><button class="lb-x" id="lbX" aria-label="Close photo">✕</button><img id="lbImg" alt="LuxeSoft style photo" decoding="async"></div>
 
 <script>
@@ -488,9 +565,9 @@ var REVIEWS = [
 ];
 var FAQS = [
   {q:"Delivery charges kitne hain, aur kitne din mein milta hai?", a:"Delivery charges Rs. 200 hain, aur Rs. 5,000 se zyada ke order par delivery bilkul FREE hai. Order 24 ghanton ke andar dispatch ho jata hai aur aam tor par 2–4 working days mein aap tak pohanch jata hai — Lahore, Karachi, Islamabad samait poore Pakistan mein."},
-  {q:"Payment kaise karni hai?", a:"Cash on Delivery — pehle parcel receive karein, phir payment karein. Koi advance payment nahi chahiye."},
+  {q:"Payment kaise karni hai?", a:"Cash on Delivery — pehle parcel receive karein, phir payment karein, koi advance nahi chahiye. Agar aap chahein to checkout par Easypaisa / JazzCash se advance payment ka option bhi hai."},
   {q:"Size ya colour ghalat aa jaye to?", a:"7 din ke andar easy exchange ho jata hai. Bas WhatsApp par 0308 4707274 par message karein, hum guide kar denge."},
-  {q:"Order kaise karun?", a:"Jo product pasand aye us par Order Now dabayein, apna naam, mobile number aur mukammal address likhein — order seedha hamare WhatsApp par aa jayega. Hum confirm karke dispatch kar denge."},
+  {q:"Order kaise karun?", a:"Do tareeqay hain. (1) Website par order: product par Order Now dabayein, naam, mobile number aur mukammal address likh kar Place Order dabayein — order yahin website par place ho jayega aur hum call/WhatsApp par confirm kar denge. (2) WhatsApp par order: green WhatsApp button dabayein, order seedha hamare WhatsApp 0308 4707274 par aa jayega. Dono par Cash on Delivery hai."},
   {q:"Nightwear ke sizes aur packing?", a:"Nightwear S, M, L aur XL sizes mein hai. Har order plain parcel mein privately pack hota hai."},
   {q:"Koi sawal ho to kahan poochun?", a:"WhatsApp par 0308 4707274 par message karein — fabric, size ya kisi bhi cheez ke baare mein hum khushi se guide karenge."}
 ];
@@ -501,6 +578,7 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").rep
 function byId(id){ return PRODUCTS.filter(function(p){return p.id===id;})[0]; }
 function catLabel(id){ var c=CATS.filter(function(x){return x.id===id;})[0]; return c?c.label:id; }
 
+var WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg>';
 function cardHTML(p){
   var o = off(p);
   return '<article class="card">' +
@@ -512,7 +590,8 @@ function cardHTML(p){
     '<div class="bd"><div class="tagline">'+esc(p.tag)+'</div>' +
     '<h3><button data-open="'+p.id+'">'+esc(p.name)+'</button></h3>' +
     '<div class="price"><b>'+fmt(p.price)+'</b>' + (p.was ? '<s>'+fmt(p.was)+'</s>' : '') + '</div>' +
-    '<div class="order"><button data-order="'+p.id+'">Order Now</button></div>' +
+    '<div class="order"><button class="order-main" data-weborder="'+p.id+'">Order Now</button>' +
+    '<button class="wa-mini" data-waorder="'+p.id+'" aria-label="Order '+esc(p.name)+' on WhatsApp">'+WA_SVG+'</button></div>' +
     '</div></article>';
 }
 function emptyHTML(){ return '<div class="empty"><b>Nothing found</b>Try a different search or category — or ask us on WhatsApp, we may have it in stock.</div>'; }
@@ -777,24 +856,22 @@ function openDetail(id, toOrder){
           '<div class="perk"><b>Checked &amp; Packed</b>Every piece checked before packing.</div>' +
         '</div>' +
         '<div class="order-box" id="orderBox">' +
-          '<h3>Order Now</h3><p class="sub">Sirf naam, number aur address — order WhatsApp par confirm ho jayega.</p>' +
-          '<div class="field"><label for="fName">Your name</label><input id="fName" autocomplete="name" placeholder="e.g. Ayesha Khan"></div>' +
-          '<div class="field"><label for="fPhone">Mobile number (WhatsApp)</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx"></div>' +
-          '<div class="field"><label for="fAddr">Complete address</label><textarea id="fAddr" rows="2" autocomplete="street-address" placeholder="House, street, area, city"></textarea></div>' +
-          '<div class="errmsg" id="err"></div>' +
+          '<h3>Order this item</h3><p class="sub">Website par order karein ya WhatsApp par — dono par Cash on Delivery hai.</p>' +
           '<div class="totals" id="totals">'+totalsHTML()+'</div>' +
-          '<button class="place" id="place">' +
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg>' +
-            'Place Order on WhatsApp</button>' +
-          '<a class="ask-wa" href="'+waAsk+'" target="_blank" rel="noopener">' +
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1z"/></svg>' +
-            'Ask on WhatsApp: 0308 4707274</a>' +
+          '<div class="buy-row">' +
+            '<button class="buy-web" id="orderWeb">Order on Website</button>' +
+            '<button class="buy-wa" id="orderWa">'+WA_SVG+'Order on WhatsApp</button>' +
+          '</div>' +
+          '<button class="add-cart" id="addCart">Add to Cart</button>' +
+          '<a class="ask-wa" href="'+waAsk+'" target="_blank" rel="noopener">'+WA_SVG+'Ask a question: 0308 4707274</a>' +
           '<div class="cod-note">Cash on Delivery · Delivery Rs. 200, FREE over Rs. 5,000 · 7-day exchange</div>' +
         '</div>' +
       '</div>' +
     '</div>' +
     '<div class="related">' + relatedHTML(cur) + '</div>' +
-    '</div>';
+    '</div>' +
+    '<div class="sticky-buy"><button class="sb-web" id="stickyWeb">Order on Website</button>' +
+    '<button class="sb-wa" id="stickyWa">'+WA_SVG+'WhatsApp</button></div>';
   detail.classList.add("open");
   document.body.classList.add("modal-open");
   document.body.style.overflow = "hidden";
@@ -821,7 +898,11 @@ function openDetail(id, toOrder){
   });
   document.getElementById("qMinus").onclick = function(){ if(qty>1){ qty--; syncQty(); } };
   document.getElementById("qPlus").onclick = function(){ if(qty<10){ qty++; syncQty(); } };
-  document.getElementById("place").onclick = placeOrder;
+  document.getElementById("orderWeb").onclick = function(){ openCheckout([{id:cur.id, size:size, qty:qty}], false); };
+  document.getElementById("stickyWeb").onclick = function(){ openCheckout([{id:cur.id, size:size, qty:qty}], false); };
+  document.getElementById("orderWa").onclick = function(){ waOrder([{id:cur.id, size:size, qty:qty}]); };
+  document.getElementById("stickyWa").onclick = function(){ waOrder([{id:cur.id, size:size, qty:qty}]); };
+  document.getElementById("addCart").onclick = function(){ addToCart(cur.id, size, qty); openCart(); };
 }
 function setGal(i){
   galIdx = (i + cur.imgs.length) % cur.imgs.length;
@@ -840,22 +921,156 @@ function closeDetail(){
   document.body.style.overflow = "";
 }
 document.addEventListener("keydown", function(e){
-  if(e.key==="Escape"){ if(lightbox.classList.contains("open")) closeLightbox(); else closeDetail(); }
+  if(e.key==="Escape"){
+    if(document.getElementById("shopOverlay").classList.contains("open")) closeOverlay();
+    else if(lightbox.classList.contains("open")) closeLightbox();
+    else closeDetail();
+  }
   if(detail.classList.contains("open") && cur && cur.imgs.length>1){
     if(e.key==="ArrowLeft") setGal(galIdx-1);
     if(e.key==="ArrowRight") setGal(galIdx+1);
   }
 });
-function placeOrder(){
-  var name = document.getElementById("fName");
-  var phone = document.getElementById("fPhone");
-  var addr = document.getElementById("fAddr");
-  var err = document.getElementById("err");
+/* ---------- cart + website checkout ---------- */
+var cart = [];
+var checkoutItems = [], checkoutFromCart = false;
+var overlay = document.getElementById("shopOverlay");
+var toastTimer = null;
+function showToast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+function defaultSize(p){ return p.sizes ? (p.sizes.indexOf("M")>-1 ? "M" : p.sizes[0]) : ""; }
+function itemsTotals(items){
+  var sub = items.reduce(function(a,it){ return a + byId(it.id).price * it.qty; }, 0);
+  var del = sub === 0 ? 0 : (sub > 5000 ? 0 : 200);
+  return {sub:sub, del:del, grand:sub+del};
+}
+function itemsSummaryHTML(items, hideHint){
+  var t = itemsTotals(items);
+  var html = items.map(function(it){
+    var p = byId(it.id);
+    return '<div class="sum-item"><span>'+esc(p.name)+(it.size?' · Size '+esc(it.size):'')+' × '+it.qty+'</span><span>'+fmt(p.price*it.qty)+'</span></div>';
+  }).join("");
+  html += '<div class="sum-item"><span>Subtotal</span><span>'+fmt(t.sub)+'</span></div>' +
+    '<div class="sum-item"><span>Delivery</span><span class="'+(t.del===0?"free":"")+'">'+(t.del===0?"FREE":fmt(t.del))+'</span></div>' +
+    (t.del>0 && !hideHint ? '<div class="sum-item" style="color:var(--muted);font-size:13.5px"><span>Add '+fmt(5001-t.sub)+' more for FREE delivery</span></div>' : '') +
+    '<div class="grand"><span>Total</span><span>'+fmt(t.grand)+'</span></div>';
+  return html;
+}
+function updateCartBadge(){
+  var n = cart.reduce(function(a,it){ return a+it.qty; }, 0);
+  var badge = document.getElementById("cartCount");
+  badge.textContent = n; badge.hidden = n===0;
+  document.getElementById("cartBtn").setAttribute("aria-label", "Open cart, " + n + (n===1?" item":" items"));
+}
+function addToCart(id, sz, q){
+  var found = cart.filter(function(it){ return it.id===id && it.size===sz; })[0];
+  if(found) found.qty = Math.min(10, found.qty + q);
+  else cart.push({id:id, size:sz, qty:q});
+  updateCartBadge();
+  showToast("Added to cart ✓");
+}
+function openOverlay(drawer){
+  overlay.classList.toggle("drawer-mode", !!drawer);
+  overlay.classList.add("open");
+  document.body.classList.add("modal-open");
+  document.body.style.overflow = "hidden";
+}
+function closeOverlay(){
+  overlay.classList.remove("open");
+  if(!detail.classList.contains("open")){
+    document.body.classList.remove("modal-open");
+    document.body.style.overflow = "";
+  }
+}
+overlay.addEventListener("click", function(e){ if(e.target===overlay) closeOverlay(); });
+document.getElementById("cartBtn").onclick = openCart;
+
+function openCart(){
+  var n = cart.reduce(function(a,it){ return a+it.qty; }, 0);
+  var body;
+  if(!cart.length){
+    body = '<div class="empty-cart"><b>Your cart is empty</b>Add a suit, jewelry or a bag — phir yahin website par order kar dein.</div>' +
+      '<button class="checkout-btn" data-close-overlay>Continue Shopping</button>';
+  } else {
+    body = '<div class="cart-items">' + cart.map(function(it,i){
+      var p = byId(it.id);
+      return '<div class="cart-item"><img src="'+p.imgs[0]+'" alt="'+esc(p.name)+'" decoding="async">' +
+        '<div class="ci-bd"><h4>'+esc(p.name)+'</h4>' +
+        '<div class="ci-meta">'+esc(p.tag)+(it.size?' · Size <b>'+esc(it.size)+'</b>':'')+'</div>' +
+        '<div class="ci-price">'+fmt(p.price*it.qty)+(it.qty>1?' <span style="color:var(--muted);font-weight:400;font-size:13px">('+fmt(p.price)+' each)</span>':'')+'</div>' +
+        '<div class="ci-row"><span class="qty-sm"><button data-cart-dec="'+i+'" aria-label="Decrease quantity">−</button><b>'+it.qty+'</b><button data-cart-inc="'+i+'" aria-label="Increase quantity">+</button></span>' +
+        '<button class="ci-remove" data-cart-remove="'+i+'">Remove</button></div>' +
+        '</div></div>';
+    }).join("") + '</div>' +
+    '<div class="cart-foot"><div class="totals" style="margin-top:0">'+itemsSummaryHTML(cart)+'</div>' +
+    '<button class="checkout-btn" id="cartCheckout">Checkout on Website</button>' +
+    '<button class="wa-alt-btn" id="cartWa">'+WA_SVG+'Order on WhatsApp instead</button>' +
+    '<button class="ghost-btn" data-close-overlay>Continue Shopping</button>' +
+    '<div class="cod-note">Cash on Delivery · Delivery Rs. 200, FREE over Rs. 5,000</div></div>';
+  }
+  overlay.innerHTML = '<div class="panel"><div class="panel-head"><h3>Your Cart'+(n?' ('+n+')':'')+'</h3>' +
+    '<button class="x-btn" data-close-overlay aria-label="Close cart">✕</button></div>' + body + '</div>';
+  openOverlay(true);
+  var co = document.getElementById("cartCheckout");
+  if(co) co.onclick = function(){ openCheckout(cart.map(function(it){ return {id:it.id,size:it.size,qty:it.qty}; }), true); };
+  var cw = document.getElementById("cartWa");
+  if(cw) cw.onclick = function(){ waOrder(cart); };
+}
+
+function waOrder(items){
+  var t = itemsTotals(items);
+  var lines = ["Assalamualaikum! Main LuxeSoft se order karna chahti hoon.", ""];
+  items.forEach(function(it){
+    var p = byId(it.id);
+    lines.push("Product: " + p.name + (it.size ? " (Size " + it.size + ")" : "") + " x " + it.qty + " = " + fmt(p.price*it.qty));
+  });
+  lines.push("Delivery: " + (t.del===0 ? "FREE" : fmt(t.del)),
+    "Total (Cash on Delivery): " + fmt(t.grand), "",
+    "Name: ", "Phone: ", "Address: ");
+  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+}
+
+function openCheckout(items, fromCart){
+  checkoutItems = items.map(function(it){ return {id:it.id, size:it.size, qty:it.qty}; });
+  checkoutFromCart = !!fromCart;
+  overlay.innerHTML = '<div class="panel">' +
+    '<div class="panel-head"><h3>Checkout</h3><button class="x-btn" data-close-overlay aria-label="Close checkout">✕</button></div>' +
+    '<p class="sub">Order yahin website par place karein — hum call/WhatsApp par confirm kar denge.</p>' +
+    '<div class="totals">'+itemsSummaryHTML(checkoutItems)+'</div>' +
+    '<div class="field"><label for="cName">Your name</label><input id="cName" autocomplete="name" placeholder="e.g. Ayesha Khan"></div>' +
+    '<div class="field"><label for="cPhone">Mobile number</label><input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx"></div>' +
+    '<div class="field"><label for="cAddr">Complete address</label><textarea id="cAddr" rows="2" autocomplete="street-address" placeholder="House, street, area, city"></textarea></div>' +
+    '<div class="lbl">Payment method</div><div class="pay-opts">' +
+      '<label class="pay-opt"><input type="radio" name="pay" value="Cash on Delivery" aria-label="Cash on Delivery" checked><span><b>Cash on Delivery</b><small>Pay at your door when your parcel arrives</small></span></label>' +
+      '<label class="pay-opt"><input type="radio" name="pay" value="Advance via Easypaisa/JazzCash" aria-label="Advance via Easypaisa or JazzCash"><span><b>Advance via Easypaisa / JazzCash</b><small>We will share payment details on WhatsApp</small></span></label>' +
+    '</div>' +
+    '<div class="errmsg" id="cErr"></div>' +
+    '<button class="checkout-btn" id="placeOrderBtn">Place Order</button>' +
+    '<button class="ghost-btn" id="checkoutBack">'+(checkoutFromCart ? "← Back to Cart" : "← Continue Shopping")+'</button>' +
+    '<div class="cod-note">Delivery 2–4 working days · 7-day easy exchange</div>' +
+    '</div>';
+  openOverlay(false);
+  overlay.querySelector(".panel").scrollTop = 0;
+  document.getElementById("placeOrderBtn").onclick = placeWebsiteOrder;
+  document.getElementById("checkoutBack").onclick = function(){
+    if(checkoutFromCart) openCart(); else closeOverlay();
+  };
+}
+
+function placeWebsiteOrder(){
+  var name = document.getElementById("cName");
+  var phone = document.getElementById("cPhone");
+  var addr = document.getElementById("cAddr");
+  var err = document.getElementById("cErr");
   [name,phone,addr].forEach(function(f){ f.classList.remove("err"); });
   var digits = phone.value.replace(/\D/g,"");
   var bad = null, msg = "";
   if(name.value.trim().length < 3){ bad = name; msg = "Please enter your name."; }
-  else if(digits.length < 10){ bad = phone; msg = "Please enter a valid mobile number."; }
+  else if(digits.length < 10 || digits.length > 13){ bad = phone; msg = "Please enter a valid mobile number, e.g. 0300 1234567."; }
   else if(addr.value.trim().length < 10){ bad = addr; msg = "Please enter your complete address with city."; }
   if(bad){
     bad.classList.add("err"); bad.focus();
@@ -863,32 +1078,57 @@ function placeOrder(){
     return;
   }
   err.style.display = "none";
-  var t = totals();
-  var lines = [
-    "Assalamualaikum! Main LuxeSoft se order karna chahti hoon.",
-    "",
-    "Product: " + cur.name,
-    "Type: " + cur.tag
-  ];
-  if(size) lines.push("Size: " + size);
-  lines.push(
-    "Quantity: " + qty,
-    "Price: " + fmt(cur.price) + " x " + qty + " = " + fmt(t.sub),
-    "Delivery: " + (t.del===0 ? "FREE" : fmt(t.del)),
-    "Total (Cash on Delivery): " + fmt(t.grand),
-    "",
-    "Name: " + name.value.trim(),
-    "Phone: " + phone.value.trim(),
-    "Address: " + addr.value.trim()
-  );
-  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
-  document.getElementById("orderBox").innerHTML =
-    '<div class="done"><div class="tick">✓</div>' +
-    '<h3>Order ready!</h3>' +
-    '<p>Your order for <b>'+esc(cur.name)+'</b> ('+fmt(t.grand)+' Cash on Delivery) has opened in WhatsApp — just press <b>Send</b> there to confirm. We dispatch within 24 hours.</p>' +
-    '<button class="btn btn-navy" id="doneBtn">Continue Shopping</button></div>';
-  document.getElementById("doneBtn").onclick = closeDetail;
+  var pay = overlay.querySelector('input[name="pay"]:checked').value;
+  var t = itemsTotals(checkoutItems);
+  var orderNo = "LS-2026-" + Math.floor(1000 + Math.random()*9000);
+  var items = checkoutItems;
+  var custName = name.value.trim(), custPhone = phone.value.trim(), custAddr = addr.value.trim();
+  if(checkoutFromCart){ cart = []; updateCartBadge(); }
+
+  var waLines = ["Assalamualaikum! Maine LuxeSoft website par order place kiya hai.",
+    "Order No: " + orderNo, ""];
+  items.forEach(function(it){
+    var p = byId(it.id);
+    waLines.push(p.name + (it.size ? " (Size " + it.size + ")" : "") + " x " + it.qty + " = " + fmt(p.price*it.qty));
+  });
+  waLines.push("Delivery: " + (t.del===0 ? "FREE" : fmt(t.del)),
+    "Total: " + fmt(t.grand),
+    "Payment: " + pay, "",
+    "Name: " + custName, "Phone: " + custPhone, "Address: " + custAddr);
+  var waHref = "https://wa.me/" + WA + "?text=" + encodeURIComponent(waLines.join("\n"));
+
+  overlay.innerHTML = '<div class="panel"><div class="done" style="padding-top:10px">' +
+    '<div class="tick">✓</div>' +
+    '<h3>Order placed!</h3>' +
+    '<div class="order-no">Order No: '+orderNo+'</div>' +
+    '<p>Shukriya, <b>'+esc(custName)+'</b>! Aap ka order website par place ho gaya hai. Hamari team jald call/WhatsApp par confirm karegi, aur parcel <b>2–4 working days</b> mein pohanch jayega.</p>' +
+    '</div>' +
+    '<div class="totals" style="margin-top:0">'+itemsSummaryHTML(items, true)+
+    '<div class="sum-item"><span>Payment</span><span>'+esc(pay)+'</span></div>' +
+    '<div class="sum-item"><span>Deliver to</span><span style="text-align:right">'+esc(custName)+' · '+esc(custPhone)+'<br>'+esc(custAddr)+'</span></div></div>' +
+    '<a class="wa-alt-btn" href="'+waHref+'" target="_blank" rel="noopener">'+WA_SVG+'Send order on WhatsApp too</a>' +
+    '<button class="checkout-btn" id="confirmDone">Continue Shopping</button>' +
+    '</div>';
+  openOverlay(false);
+  overlay.querySelector(".panel").scrollTop = 0;
+  document.getElementById("confirmDone").onclick = function(){
+    closeOverlay();
+    if(detail.classList.contains("open")) closeDetail();
+  };
 }
+
+/* overlay delegated clicks: close, cart qty/remove */
+overlay.addEventListener("click", function(e){
+  if(e.target.closest("[data-close-overlay]")){ closeOverlay(); return; }
+  var inc = e.target.closest("[data-cart-inc]");
+  var dec = e.target.closest("[data-cart-dec]");
+  var rem = e.target.closest("[data-cart-remove]");
+  if(inc){ var i=+inc.getAttribute("data-cart-inc"); if(cart[i].qty<10) cart[i].qty++; }
+  else if(dec){ var j=+dec.getAttribute("data-cart-dec"); if(cart[j].qty>1) cart[j].qty--; else cart.splice(j,1); }
+  else if(rem){ cart.splice(+rem.getAttribute("data-cart-remove"),1); }
+  else return;
+  updateCartBadge(); openCart();
+});
 
 /* ---------- global clicks ---------- */
 document.addEventListener("click", function(e){
@@ -896,8 +1136,10 @@ document.addEventListener("click", function(e){
   if(nav){ e.preventDefault(); gotoCat(nav.getAttribute("data-nav")); return; }
   var look = e.target.closest("[data-look]");
   if(look){ openLightbox(look.getAttribute("data-look")); return; }
-  var ord = e.target.closest("[data-order]");
-  if(ord){ openDetail(+ord.getAttribute("data-order"), true); return; }
+  var web = e.target.closest("[data-weborder]");
+  if(web){ var wp = byId(+web.getAttribute("data-weborder")); openCheckout([{id:wp.id, size:defaultSize(wp), qty:1}], false); return; }
+  var wao = e.target.closest("[data-waorder]");
+  if(wao){ var ap = byId(+wao.getAttribute("data-waorder")); waOrder([{id:ap.id, size:defaultSize(ap), qty:1}]); return; }
   var open = e.target.closest("[data-open]");
   if(open){ openDetail(+open.getAttribute("data-open"), false); }
 });
@@ -905,7 +1147,7 @@ document.addEventListener("click", function(e){
 renderHero(); goSlide(0); autoSlide();
 renderTiles(); renderBanners();
 renderNew(); renderSale(); renderShop();
-renderLook(); renderInsta(); renderReviews(); renderFaq();
+renderLook(); renderInsta(); renderReviews(); renderFaq(); updateCartBadge();
 </script>
 </body>
 </html>
